@@ -7,45 +7,39 @@ using UnityEngine.ProBuilder.Shapes;
 
 public class Assignment2 : MonoBehaviour
 {
-
+    public Gradient Gradient;
     public List<GameObject> Objects = new List<GameObject>();
     // Start is called before the first frame update
     void Start()
     {
-        
-        checkDimension();
 
     }
 
         // Update is called once per frame
     void Update()
     {
-        
-    }
-    void checkDimension()
-    {
         foreach(GameObject element in Objects)
         {
-            if (element.GetComponent<SpriteRenderer>() != null)
+            if (element.GetComponent<SpriteRenderer>())
             {
-                check2D(element);
+                Square(element.GetComponent<SpriteRenderer>());
             }
-            else if (element.GetComponent<MeshRenderer>() != null)
+            else if (element.GetComponent<MeshRenderer>())
             {
-                check3D(element);
+                Cube(element.transform);
             }
             
         }
     }
 
-    void check2D(GameObject obj)
+    public void Square(SpriteRenderer sprite)
     {
-            Debug.Log(obj.name + " is 2D.");
+        sprite.color = Gradient.Evaluate(sprite.gameObject.transform.position.y);    
     }
 
-    void check3D(GameObject obj)
+    public void Cube(Transform tran)
     {
-            Debug.Log(obj.name + " is 3D.");
+        tran.rotation = Quaternion.Euler((tran.position.x/10) * 360, 0, 0);
     }
 
 }
