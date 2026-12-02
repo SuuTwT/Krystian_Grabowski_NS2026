@@ -1,0 +1,8 @@
+Jerboa:
+
+Boots - double jump
+Hat - Slower Fall
+Scarf - Wall hug and bounce
+Sparkle - invincibility
+Glasses - Vanishing enemies
+Bow - Speed
