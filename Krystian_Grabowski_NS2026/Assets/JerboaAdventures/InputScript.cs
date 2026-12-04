@@ -1,8 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Animations.Rigging;
+using UnityEngine.SceneManagement;
 
 public class InputScript : MonoBehaviour
 {
