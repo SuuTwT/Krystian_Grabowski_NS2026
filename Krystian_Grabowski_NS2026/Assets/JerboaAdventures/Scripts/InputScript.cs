@@ -23,6 +23,19 @@ public class InputScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        jerboaMovement();
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == "Ground")
+        {
+            canJump = true;
+        }
+    }
+
+    void jerboaMovement()
+    {
         float horizontal = Input.GetAxis("Horizontal");
         transform.position = new Vector3(transform.position.x + horizontal * speed * Time.deltaTime, transform.position.y, transform.position.z);
 
@@ -31,33 +44,12 @@ public class InputScript : MonoBehaviour
             sprite.flipX = horizontal < 0;
         }
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space) && canJump == true)
         {
-            if (canJump == true)
-            {
                 canJump = false;
                 rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-            }
 
         } 
-    }
-
-    void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Win"))
-        {
-            Debug.Log("Win");
-        }else if (collision.CompareTag("Lose"))
-        {
-            Debug.Log("Lose");
-        }
-    }
-    void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.gameObject.tag == "Ground")
-        {
-            canJump = true;
-        }
     }
 
 }

@@ -9,7 +9,7 @@ public class GameManager : MonoBehaviour
     public Gradient gradient;
     public SpriteRenderer fill;
 
-    [SerializeField] private float time;
+    public float time;
     public float maxTime = 5;
     public int loadingSpeed = 2;
 
@@ -25,7 +25,7 @@ public class GameManager : MonoBehaviour
         
         if (Input.GetKey(KeyCode.R))
         {
-            if(time < maxTime)
+            if (time < maxTime)
             {
                 time += Time.deltaTime * loadingSpeed;
             }
