@@ -383,8 +383,13 @@ GameObject:
   - component: {fileID: 891273899}
   - component: {fileID: 891273901}
   - component: {fileID: 891273902}
-  - component: {fileID: 891273903}
+  - component: {fileID: 891273905}
   - component: {fileID: 891273904}
+  - component: {fileID: 891273903}
+  - component: {fileID: 891273906}
+  - component: {fileID: 891273907}
+  - component: {fileID: 891273908}
+  - component: {fileID: 891273909}
   m_Layer: 0
   m_Name: Jerboa
   m_TagString: Player
@@ -453,8 +458,8 @@ Transform:
   m_GameObject: {fileID: 891273895}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.1615732, y: -0.78854835, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 1}
+  m_LocalPosition: {x: -1.554, y: -1.565, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -491,18 +496,18 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.037100047, y: -0.07669426}
+  m_Offset: {x: 0.15109569, y: -0.2492078}
   m_SpriteTilingProperty:
-    border: {x: 0.089999996, y: 0.04, z: 0.099999994, w: 0.08}
+    border: {x: 0.3, y: 0.13333334, z: 0.33333334, w: 0.26666668}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.64, y: 0.64}
+    oldSize: {x: 2.1333334, y: 2.1333334}
     newSize: {x: 0.64, y: 0.64}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.23127931, y: 0.39770997}
+  m_Size: {x: 0.9021493, y: 1.3085512}
   m_EdgeRadius: 0
 --- !u!50 &891273902
 Rigidbody2D:
@@ -540,13 +545,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 891273895}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5adf861b0bbd964ca914e789d8f116a, type: 3}
+  m_Script: {fileID: 11500000, guid: 29a9080bb5d915b4c8e264a2d0ee393a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 5
-  jumpForce: 10
-  canJump: 1
-  playerRaycastDistance: 0.6
 --- !u!114 &891273904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -556,9 +557,75 @@ MonoBehaviour:
   m_GameObject: {fileID: 891273895}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d3a256dd6dc48bb42880695bfd82715f, type: 3}
+  m_Script: {fileID: 11500000, guid: f09b3033c2ced9c47a31993094b0cbe3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  speed: 5
+--- !u!114 &891273905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891273895}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69a8b39ddad2bf946b31a25a1f3e05d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &891273906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891273895}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49a11e97fc8bd3740bf485e2f2da1d55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canJump: 1
+  jumpForce: 10
+--- !u!114 &891273907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891273895}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 721a50162925cf546941f86a873b2dbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerRaycastDistance: 1.1
+--- !u!114 &891273908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891273895}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0429c55ea4203aa4b82fabb504a513c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHP: 3
+--- !u!114 &891273909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891273895}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 204713ea5b98966479c15fb910eb60c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  minY: -7
 --- !u!1 &1050465901
 GameObject:
   m_ObjectHideFlags: 0
@@ -1150,7 +1217,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1968767331}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 474b047a804b9b344acb7926fb022917, type: 3}
+  m_Script: {fileID: 11500000, guid: 81d1d1fd27f730d408e6dc66d45ed795, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &462610944562557719
@@ -1273,6 +1340,10 @@ PrefabInstance:
     - target: {fileID: 7968945459051302189, guid: 291f38d1ac64ee34596ec42038b41fe4, type: 3}
       propertyPath: m_BodyType
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164715759756784826, guid: 291f38d1ac64ee34596ec42038b41fe4, type: 3}
+      propertyPath: speed
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

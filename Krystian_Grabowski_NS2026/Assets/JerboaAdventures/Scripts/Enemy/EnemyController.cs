@@ -1,24 +1,31 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEditor.Tilemaps;
 using UnityEngine;
 
-public class EnemyAI : MonoBehaviour
-{
+[RequireComponent(typeof(Health), typeof(Movement), typeof(FallDeath))]
 
+public class EnemyController : MonoBehaviour
+{
     public int enemySpeed;
     public int xMoveDirection;
-    private SpriteRenderer sprite;
+    private Health health;
+    private Movement movement;
 
-    void Start()
+    void Awake()
     {
-        sprite = GetComponent<SpriteRenderer>();
+        health = GetComponent<Health>();
+        movement = GetComponent<Movement>();
     }
 
     // Update is called once per frame
     void Update()
     {
+        EnemyRaycast();
+    }
+    
+    void OnEnable() => health.Die += HandleDeath;
+    void OnDisable() => health.Die -= HandleDeath;
 
+    void EnemyRaycast()
+    {
     RaycastHit2D hit = Physics2D.Raycast(transform.position, new Vector2(xMoveDirection, 0));
     gameObject.GetComponent<Rigidbody2D>().velocity = new Vector2(xMoveDirection, 0) * enemySpeed;
     if (hit.distance < 0.7f)
@@ -30,18 +37,17 @@ public class EnemyAI : MonoBehaviour
             }
         }
     }
-    
 
     void Flip()
     {
         if ( xMoveDirection > 0)
         {
-            sprite.flipX = true;
             xMoveDirection = -1;
         }else
         {
-            sprite.flipX = false;
             xMoveDirection = 1;
         }
     }
+
+    void HandleDeath() => Destroy(gameObject);
 }
