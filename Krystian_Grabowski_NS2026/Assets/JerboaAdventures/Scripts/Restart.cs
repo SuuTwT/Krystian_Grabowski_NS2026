@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class GameManager : MonoBehaviour
+public class Restart : MonoBehaviour
 {
 
     public Gradient gradient;
@@ -13,13 +13,6 @@ public class GameManager : MonoBehaviour
     public float maxTime = 5;
     public int loadingSpeed = 2;
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
     void Update()
     {
         
@@ -38,10 +31,6 @@ public class GameManager : MonoBehaviour
 
         fill.color = gradient.Evaluate(time/maxTime);
 
-        if (time >= 5)
-        {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        }
-
+        if (time >= 5)SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
