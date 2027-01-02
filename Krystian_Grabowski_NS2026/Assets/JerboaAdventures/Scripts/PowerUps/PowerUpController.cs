@@ -7,10 +7,12 @@ public class PowerUpController : MonoBehaviour
 
     private Dictionary<PowerUp, float> active = new Dictionary<PowerUp, float>();
 
-    public void Activate(PowerUp powerUp)
+    public void Activate(PowerUp powerUp) => Activate(powerUp, powerUp.duration);
+    public void Activate(PowerUp powerUp, float time)
     {
-        if(!active.ContainsKey(powerUp))powerUp.Activate(gameObject);
-        active[powerUp] = powerUp.duration;
+        if(active.TryGetValue(powerUp, out float left))powerUp.Refresh(gameObject);
+        else powerUp.Activate(gameObject);
+        active[powerUp] = Mathf.Max(left, time);
     }
 
     void Update()

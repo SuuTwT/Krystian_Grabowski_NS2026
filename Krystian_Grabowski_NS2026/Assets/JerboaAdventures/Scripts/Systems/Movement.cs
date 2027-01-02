@@ -5,16 +5,27 @@ public class Movement : MonoBehaviour
     private SpriteRenderer sprite;
     [SerializeField] private float speed;
     private float speedModifier = 1;
+    private Rigidbody2D rb;
+    [SerializeField] private float swingForce = 10f;
 
-    void Awake() =>  sprite = GetComponent<SpriteRenderer>();
-
-    public void Move(Vector2 direction)
+    void Awake()
     {
-        Vector3 moveDirection = new Vector3(direction.x, direction.y, 0f);
-        transform.position += moveDirection * speed * speedModifier * Time.deltaTime;
+        sprite = GetComponent<SpriteRenderer>();
+        rb = GetComponent<Rigidbody2D>();
+    }  
 
-        if (direction.x != 0) sprite.flipX = direction.x < 0;
+    public void Move(float direction)
+    {
+        rb.velocity = new Vector2(direction * speed * speedModifier, rb.velocity.y);
 
+        if(direction != 0) sprite.flipX = direction < 0;
+
+    }
+
+    public void Swing(float horizontal)
+    {
+        rb.AddForce(Vector2.right * horizontal * swingForce);
+        if(horizontal != 0)sprite.flipX = horizontal < 0;
     }
 
     public void SetSpeedModifier(int modifier) => speedModifier = modifier;

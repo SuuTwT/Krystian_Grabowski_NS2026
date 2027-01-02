@@ -4,9 +4,11 @@ using UnityEngine;
 
 public abstract class PowerUp : ScriptableObject
 {
-    public float duration = 5;
+    public float duration = 30;
 
     public abstract void Activate(GameObject player);
     public abstract void Deactivate(GameObject player);
+
+    public virtual void Refresh(GameObject player){}
 
 }

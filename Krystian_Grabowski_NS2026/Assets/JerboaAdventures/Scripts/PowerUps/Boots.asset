@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a52ea003e8fdd9d4892a18e32982e6e0, type: 3}
   m_Name: Boots
   m_EditorClassIdentifier: 
-  duration: 5
+  duration: 60
